@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>بطاقة الطاولة · Table card</title>
+<style>
+  @page{size:100mm 150mm;margin:0}
+  *{box-sizing:border-box}
+  body{margin:0;background:#19110b;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+  .card{
+    width:100mm;height:150mm;margin:0 auto;padding:11mm 9mm 9mm;
+    display:flex;flex-direction:column;align-items:center;text-align:center;
+    background:
+      radial-gradient(120% 70% at 50% -10%, #fbf4e5 0%, rgba(251,244,229,0) 60%),
+      linear-gradient(176deg,#f5ebd7 0%,#ecdfc4 100%);
+    color:#2b1a0f;position:relative;overflow:hidden;
+  }
+  .card::after{
+    content:"";position:absolute;inset:5mm;
+    border:1px solid rgba(107,78,49,.45);
+    outline:1px solid rgba(168,121,58,.38);outline-offset:1.3mm;
+  }
+  .in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;flex:1}
+  img.mark{width:22mm;margin-bottom:1.5mm}
+  .nm{font-family:"Noto Naskh Arabic","Geeza Pro",serif;font-weight:700;font-size:16pt;line-height:1.2}
+  .nm-en{
+    font-family:"Cormorant Garamond",Baskerville,"Hoefler Text",serif;font-weight:600;
+    font-size:8pt;letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;
+    color:#6b4e31;margin-top:.8mm;
+  }
+  .rule{width:28mm;height:1px;background:rgba(107,78,49,.4);margin:3.5mm 0}
+  img.qr{width:46mm;height:46mm;display:block;border-radius:1.5mm}
+  .cta{margin-top:3.5mm;font-family:"Noto Naskh Arabic","Geeza Pro",serif;font-size:12.5pt;font-weight:700}
+  .cta-en{
+    font-family:"Cormorant Garamond",Baskerville,serif;font-size:10.5pt;
+    letter-spacing:.17em;text-transform:uppercase;color:#6b4e31;margin-top:1mm;
+  }
+  .url{
+    margin-top:auto;font-size:6.6pt;letter-spacing:.06em;color:#90724f;
+    direction:ltr;word-break:break-all;
+  }
+  @media print{body{background:#fff}.card{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+  <div class="card"><div class="in">
+    <img class="mark" src="../assets/mark.png" alt="">
+    <div class="nm">قهوة كهف الريف</div>
+    <div class="nm-en">Al Reef Cave Coffee</div>
+    <div class="rule"></div>
+    <img class="qr" src="menu-qr.png" alt="QR">
+    <div class="cta">امسح الرمز لعرض القائمة</div>
+    <div class="cta-en">Scan for the menu</div>
+    <div class="url">https://example-not-live-yet.invalid/menu</div>
+  </div></div>
+</body>
+</html>

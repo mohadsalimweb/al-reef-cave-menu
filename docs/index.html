@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="lang-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b1a0f">
+<title>قهوة كهف الريف · Al Reef Cave Coffee</title>
+<meta name="description" content="قائمة قهوة كهف الريف · Al Reef Cave Coffee menu">
+<link rel="icon" href="assets/mark.png">
+<style>
+  :root{
+    --ink:#2b1a0f;
+    --ink-soft:#6b4e31;
+    --ink-faint:#90724f;
+    --gold:#a8793a;
+    --paper:#f5ebd7;
+    --paper-2:#efe3cb;
+    --card:rgba(255,255,255,.42);
+    --rule:rgba(107,78,49,.17);
+    --serif:"Cormorant Garamond",Baskerville,"Hoefler Text",Georgia,serif;
+    --arabic:"Noto Naskh Arabic","Geeza Pro","Al Bayan",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;
+  }
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(120% 60% at 50% 0%, #fbf4e5 0%, rgba(251,244,229,0) 60%),
+      linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    -webkit-text-size-adjust:100%;
+  }
+
+  .wrap{max-width:520px;margin:0 auto;padding:0 16px 40px}
+
+  /* language switching */
+  html.lang-ar .en{display:none}
+  html.lang-en .ar{display:none}
+  html.lang-ar .serif-name{font-family:var(--arabic)}
+
+  /* ---------------- masthead ---------------- */
+  header.mast{text-align:center;padding:26px 0 14px}
+  header.mast img{width:92px;height:auto;display:block;margin:0 auto 8px;opacity:.95}
+  header.mast .nm{
+    font-family:var(--arabic);font-weight:700;font-size:26px;line-height:1.2;
+  }
+  header.mast .nm-en{
+    font-family:var(--serif);font-weight:600;font-size:12px;
+    letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;
+    color:var(--ink-soft);margin-top:5px;
+  }
+  header.mast .tag{
+    margin-top:9px;font-size:12.5px;color:var(--ink-faint);
+  }
+  header.mast .tag .ar{font-family:var(--arabic)}
+  header.mast .tag .en{font-family:var(--serif);font-style:italic;font-size:13.5px}
+
+  /* ---------------- sticky bar ---------------- */
+  .bar{
+    position:sticky;top:0;z-index:20;
+    display:flex;align-items:center;gap:8px;
+    padding:9px 0;margin-bottom:4px;
+    background:rgba(245,235,215,.93);
+    backdrop-filter:saturate(1.3) blur(10px);
+    -webkit-backdrop-filter:saturate(1.3) blur(10px);
+    border-bottom:1px solid var(--rule);
+  }
+  .bar .jump{display:flex;gap:7px;flex:1;min-width:0}
+  .chip{
+    appearance:none;border:1px solid rgba(107,78,49,.3);
+    background:transparent;color:var(--ink-soft);
+    font-family:inherit;font-size:13px;font-weight:600;
+    padding:7px 13px;border-radius:999px;cursor:pointer;
+    text-decoration:none;white-space:nowrap;
+  }
+  .chip.on{background:var(--ink);border-color:var(--ink);color:#f3e5c9}
+  .chip .ar{font-family:var(--arabic)}
+  #langbtn{min-width:74px;text-align:center}
+
+  /* ---------------- sections ---------------- */
+  section.sec{margin-top:22px;scroll-margin-top:60px}
+
+  .sec-h{
+    display:flex;align-items:baseline;gap:9px;
+    padding-bottom:7px;border-bottom:1.5px solid rgba(107,78,49,.3);
+  }
+  .sec-h .t{font-size:16px;font-weight:700;letter-spacing:.02em}
+  .sec-h .t.ar{font-family:var(--arabic);font-size:17px}
+  .sec-h .t.en{font-family:var(--serif);text-transform:uppercase;letter-spacing:.14em;font-size:15px}
+  .sec-h .n{
+    margin-inline-start:auto;font-size:11px;color:var(--ink-faint);
+    font-variant-numeric:tabular-nums;
+  }
+
+  .sec.hero .sec-h{
+    border-bottom:none;background:linear-gradient(180deg,#3b2615,#2b1a0f);
+    border-radius:8px;padding:11px 14px;color:#f3e5c9;
+  }
+  .sec.hero .sec-h .n{color:#bфа}
+  .sec.hero .sec-h .n{color:#c9a46a}
+
+  /* ---------------- items ---------------- */
+  ul.items{list-style:none;margin:0;padding:0}
+
+  li.it{
+    display:flex;align-items:flex-start;gap:12px;
+    padding:13px 2px;border-bottom:1px solid var(--rule);
+  }
+  li.it:last-child{border-bottom:none}
+
+  li.it img{
+    width:62px;height:62px;flex:0 0 62px;
+    object-fit:cover;border-radius:8px;
+    box-shadow:0 0 0 1px rgba(107,78,49,.22), 0 2px 7px rgba(60,40,20,.14);
+  }
+
+  li.it .txt{flex:1;min-width:0}
+
+  li.it .nm{
+    font-size:16.5px;font-weight:600;line-height:1.3;margin:0;
+    display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;
+  }
+  li.it .nm .ar{font-family:var(--arabic);font-weight:700}
+  li.it .nm .en{font-family:var(--serif);font-weight:600;font-size:18px}
+
+  li.it .ds{
+    margin:3px 0 0;font-size:12.8px;line-height:1.45;color:var(--ink-faint);
+  }
+  li.it .ds .ar{font-family:var(--arabic);font-size:13.2px}
+
+  .pill{
+    display:inline-block;font-size:9.5px;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--gold);
+    border:1px solid rgba(168,121,58,.5);border-radius:999px;
+    padding:2px 7px;white-space:nowrap;
+  }
+  .pill .ar{font-family:var(--arabic);letter-spacing:0;font-size:10.5px}
+
+  li.it .pr{
+    font-family:var(--serif);font-weight:700;font-size:16.5px;
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+    padding-top:1px;
+  }
+
+  /* ---------------- extras + pairing ---------------- */
+  .box{
+    margin-top:18px;border:1px solid rgba(107,78,49,.28);
+    border-radius:10px;padding:13px 14px;background:var(--card);
+  }
+  .box .bt{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+  .box .bt.ar{font-family:var(--arabic);letter-spacing:0;font-size:15px;text-transform:none}
+  .box ul{list-style:none;margin:8px 0 0;padding:0}
+  .box li{
+    display:flex;gap:10px;align-items:baseline;
+    padding:4.5px 0;font-size:13.2px;color:var(--ink-soft);
+  }
+  .box li .ar{font-family:var(--arabic);font-size:13.8px}
+  .box li b{
+    margin-inline-start:auto;font-weight:700;color:var(--ink);
+    font-variant-numeric:tabular-nums;
+  }
+
+  .pair{
+    margin-top:20px;border-radius:10px;padding:15px 16px;
+    background:linear-gradient(180deg,#3b2615,#2b1a0f);color:#f3e5c9;
+  }
+  .pair .pt{font-size:15px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+  .pair .pt.ar{font-family:var(--arabic);letter-spacing:0;font-size:18px;text-transform:none}
+  .pair .pd{margin-top:5px;font-size:13px;line-height:1.5;color:#cdb389}
+  .pair .pd .ar{font-family:var(--arabic);font-size:13.6px}
+  .pair .pp{
+    margin-top:9px;font-family:var(--serif);font-weight:700;font-size:26px;
+    font-variant-numeric:tabular-nums;
+  }
+
+  footer.ft{
+    margin-top:26px;padding-top:14px;border-top:1px solid var(--rule);
+    text-align:center;font-size:11.5px;line-height:1.7;color:var(--ink-faint);
+  }
+  footer.ft .ar{font-family:var(--arabic);font-size:12.5px}
+  footer.ft .top{
+    display:inline-block;margin-top:12px;color:var(--gold);
+    font-weight:600;text-decoration:none;font-size:12px;
+  }
+
+  @media (prefers-color-scheme:dark){
+    body{
+      background:#17100a;
+      background-image:
+        radial-gradient(120% 60% at 50% 0%, #23180f 0%, rgba(35,24,15,0) 60%),
+        linear-gradient(180deg,#17100a 0%,#120c07 100%);
+      color:#f0e3cb;
+    }
+    :root{
+      --ink:#f0e3cb;--ink-soft:#cdb48c;--ink-faint:#a58a63;
+      --card:rgba(255,255,255,.045);--rule:rgba(240,227,203,.14);
+      --gold:#c9a46a;
+    }
+    .bar{background:rgba(23,16,10,.93);border-bottom-color:rgba(240,227,203,.14)}
+    .chip.on{background:#c9a46a;border-color:#c9a46a;color:#1b120a}
+    .sec.hero .sec-h{background:linear-gradient(180deg,#2e1f12,#1d130b)}
+    .pair{background:linear-gradient(180deg,#2e1f12,#1d130b)}
+    header.mast img{filter:invert(.86) sepia(.3) saturate(1.5) hue-rotate(-8deg)}
+    li.it img{box-shadow:0 0 0 1px rgba(240,227,203,.16), 0 2px 7px rgba(0,0,0,.5)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="mast">
+    <img src="assets/mark.png" alt="">
+    <div class="nm">قهوة كهف الريف</div>
+    <div class="nm-en">Al Reef Cave Coffee</div>
+    <div class="tag">
+      <span class="ar">من قلب الجبل</span>
+      <span class="en">From the heart of the mountain</span>
+    </div>
+  </header>
+
+  <nav class="bar">
+    <div class="jump">
+      <a class="chip on" href="#coffee"><span class="ar">القهوة</span><span class="en">Coffee</span></a>
+      <a class="chip" href="#sweets"><span class="ar">الحلويات</span><span class="en">Sweets</span></a>
+    </div>
+    <button class="chip" id="langbtn" type="button"></button>
+  </nav>
+
+  <!-- ================= COFFEE ================= -->
+  <section class="sec hero" id="coffee">
+    <div class="sec-h">
+      <span class="t ar">مشروبات الكهف الخاصة</span>
+      <span class="t en">Signature Drinks</span>
+      <span class="n">4</span>
+    </div>
+    <ul class="items">
+      <li class="it">
+        <img src="assets/drink-cave-signature.jpg" alt="" loading="lazy" decoding="async">
+        <div class="txt">
+          <p class="nm">
+            <span class="ar">قهوة الكهف</span><span class="en">The Cave Signature</span>
+            <span class="pill"><span class="ar">حار</span><span class="en">Hot</span></span>
+          </p>
+          <p class="ds">
+            <span class="ar">إسبريسو مزدوج مع حليب مبخر ودبس التمر أو الكراميل المملح</span>
+            <span class="en">Double espresso, steamed milk, date syrup or salted caramel</span>
+          </p>
+        </div>
+        <div class="pr">2.200</div>
+      </li>
+      <li class="it">
+        <img src="assets/drink-al-hamra-dawn.jpg" alt="" loading="lazy" decoding="async">
+        <div class="txt">
+          <p class="nm">
+            <span class="ar">فجر الحمراء</span><span class="en">Al Hamra Dawn</span>
+            <span class="pill"><span class="ar">مثلج</span><span class="en">Iced</span></span>
+          </p>
+          <p class="ds">
+            <span class="ar">إسبريسو وحليب محلى بالزعفران وماء الورد الجبلي</span>
+            <span class="en">Espresso, sweetened milk, saffron, mountain rose water</span>
+          </p>
+        </div>
+        <div class="pr">2.400</div>
+      </li>
+      <li class="it">
+        <img src="assets/drink-mountain-mist.jpg" alt="" loading="lazy" decoding="async">
+        <div class="txt">
+          <p class="nm">
+            <span class="ar">ندى الجبل</span><span class="en">Mountain Mist</span>
+            <span class="pill"><span class="ar">مثلج</span><span class="en">Iced</span></span>
+          </p>
+          <p class="ds">
+            <span class="ar">قهوة مقطرة باردة مع الهيل وقشر البرتقال</span>
+            <span class="en">Cold brew over ice, cardamom, orange zest</span>
+          </p>
+        </div>
+        <div class="pr">2.200</div>
+      </li>
+      <li class="it">
+        <img src="assets/drink-valley-breeze.jpg" alt="" loading="lazy" decoding="async">
+        <div class="txt">
+          <p class="nm">
+            <span class="ar">نسيم الوادي</span><span class="en">Valley Breeze</span>
+            <span class="pill"><span class="ar">مثلج</span><span class="en">Iced</span></span>
+          </p>
+          <p class="ds">
+            <span class="ar">قهوة مختصة باردة بإيحاءات حمضية</span>
+            <span class="en">Specialty cold coffee, bright citrus notes</span>
+          </p>
+        </div>
+        <div class="pr">2.300</div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h">
+      <span class="t ar">القهوة السوداء والمقطرة</span>
+      <span class="t en">Black &amp; Filter</span>
+      <span class="n">6</span>
+    </div>
+    <ul class="items">
+      <li class="it">
+        <div class="txt">
+          <p class="nm">
+            <span class="ar">إسبريسو</span><span class="en">Espresso</span>
+            <span class="pill"><span class="ar">حار</span><span class="en">Hot</span></span>
+          </p>
+        </div>
+        <div class="pr">1.000</div>
+      </li>
+      <li class="it">
+        <div class="txt">
+          <p class="nm">
+            <span class="ar">أمريكانو</span><span class="en">Americano</span>
+            <span class="pill"><span class="ar">حار · مثلج</span><span class="en">Hot · Iced</span></span>
+          </p>
+        </div>
+        <div class="pr">1.200</div>
+      </li>
+      <li class="it">
+        <div class="txt">
+          <p class="nm">
+            <span class="ar">ظل الصخر</span><span class="en">Rock Shadow</span>
+            <span class="pill"><span class="ar">حار · مثلج</span><span class="en">Hot · Iced</span></span>
+          </p>
+          <p class="ds">
+            <span class="ar">أمريكانو محمص غني بإيحاءات الشوكولاتة والمكسرات</span>
+            <span class="en">Rich roasted americano with chocolate and nutty notes</span>
+          </p>
+        </div>
+        <div class="pr">1.500</div>
+      </li>
+      <li class="it">
+        <div class="txt">
+          <p class="nm">
+            <span class="ar">في ٦٠</span><span class="en">V60</span>
+            <span class="pill"><span class="ar">حار · مثلج</span><span class="en">Hot · Iced</span></span>
+          </p>
+        </div>
+        <div class="pr">1.900</div>
+      </li>
+      <li class="it">
+        <div class="txt">
+          <p class="nm">
+            <span class="ar">كيمكس</span><span class="en">Chemex</span>
+            <span class="pill"><span class="ar">لشخصين</span><span class="en">For Two</span></span>
+          </p>
+        </div>
+        <div class="pr">2.400</div>
+      </li>
+      <li class="it">
+        <div class="txt">
+          <p class="nm">
+            <span class="ar">كولد برو</span><span class="en">Cold Brew</span>
+            <span class="pill"><span class="ar">مثلج</span><span class="en">Iced</span></span>
+          </p>
+        </div>
+        <div class="pr">1.700</div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h">
+      <span class="t ar">قهوة الحليب</span>
+      <span class="t en">Milk-Based</span>
+      <span class="n">6</span>
+    </div>
+    <ul class="items">
+      <li class="it">
+        <div class="txt"><p class="nm"><span class="ar">كورتادو الريف</span><span class="en">Al Reef Cortado</span></p></div>
+        <div class="pr">1.400</div>
+      </li>
+      <li class="it">
+        <div class="txt"><p class="nm"><span class="ar">فلات وايت</span><span class="en">Flat White</span></p></div>
+        <div class="pr">1.600</div>
+      </li>
+      <li class="it">
+        <div class="txt"><p class="nm"><span class="ar">كابتشينو</span><span class="en">Cappuccino</span></p></div>
+        <div class="pr">1.600</div>
+      </li>
+      <li class="it">
+        <div class="txt"><p class="nm"><span class="ar">لاتيه</span><span class="en">Café Latte</span></p></div>
+        <div class="pr">1.700</div>
+      </li>
+      <li class="it">
+        <div class="txt"><p class="nm"><span class="ar">سبانش لاتيه</span><span class="en">Spanish Latte</span></p></div>
+        <div class="pr">1.900</div>
+      </li>
+      <li class="it">
+        <div class="txt">
+          <p class="nm">
+            <span class="ar">آيس شيكن وايت موكا</span><span class="en">Iced White Mocha</span>
+            <span class="pill"><span class="ar">مثلج</span><span class="en">Iced</span></span>
+          </p>
+        </div>
+        <div class="pr">2.100</div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- PROPOSED — delete this section if you don't serve these -->
+  <section class="sec">
+    <div class="sec-h">
+      <span class="t ar">من غير قهوة</span>
+      <span class="t en">Not Coffee</span>
+      <span class="n">4</span>
+    </div>
+    <ul class="items">
+      <li class="it">
+        <div class="txt">
+          <p class="nm">
+            <span class="ar">كرك عماني</span><span class="en">Omani Karak</span>
+            <span class="pill"><span class="ar">حار</span><span class="en">Hot</span></span>
+          </p>
+        </div>
+        <div class="pr">0.800</div>
+      </li>
+      <li class="it">
+        <div class="txt">
+          <p class="nm">
+            <span class="ar">شاي أعشاب الجبل</span><span class="en">Mountain Herb Tea</span>
+            <span class="pill"><span class="ar">حار</span><span class="en">Hot</span></span>
+          </p>
+        </div>
+        <div class="pr">1.200</div>
+      </li>
+      <li class="it">
+        <div class="txt">
+          <p class="nm">
+            <span class="ar">ماتشا لاتيه</span><span class="en">Matcha Latte</span>
+            <span class="pill"><span class="ar">حار · مثلج</span><span class="en">Hot · Iced</span></span>
+          </p>
+        </div>
+        <div class="pr">2.000</div>
+      </li>
+      <li class="it">
+        <div class="txt">
+          <p class="nm">
+            <span class="ar">ليمون ونعناع</span><span class="en">Lemon &amp; Mint</span>
+            <span class="pill"><span class="ar">مثلج</span><span class="en">Iced</span></span>
+          </p>
+        </div>
+        <div class="pr">1.500</div>
+      </li>
+    </ul>
+  </section>
+  <!-- /PROPOSED -->
+
+  <div class="box">
+    <div class="bt ar">الإضافات</div>
+    <div class="bt en">Extras</div>
+    <ul>
+      <li>
+        <span class="ar">حليب الشوفان · اللوز · خالي من اللاكتوز</span>
+        <span class="en">Oat · Almond · Lactose-free milk</span>
+        <b>+0.200</b>
+      </li>
+      <li>
+        <span class="ar">دبس التمر · فانيليا · كاراميل</span>
+        <span class="en">Date syrup · Vanilla · Caramel</span>
+        <b>+0.150</b>
+      </li>
+      <li>
+        <span class="ar">زعفران · ماء الورد الجبلي</span>
+        <span class="en">Saffron · Mountain rose water</span>
+        <b>+0.300</b>
+      </li>
+      <li>
+        <span class="ar">جرعة إسبريسو إضافية</span>
+        <span class="en">Extra espresso shot</span>
+        <b>+0.300</b>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ================= SWEETS ================= -->
+  <section class="sec hero" id="sweets">
+    <div class="sec-h">
+      <span class="t ar">حلويات الكهف الخاصة</span>
+      <span class="t en">Signature Sweets</span>
+      <span class="n">4</span>
+    </div>
+    <ul class="items">
+      <li class="it">
+        <img src="assets/sweet-date-rock.jpg" alt="" loading="lazy" decoding="async">
+        <div class="txt">
+          <p class="nm">
+            <span class="ar">صخرة التمر</span><span class="en">Date Rock</span>
+            <span class="pill"><span class="ar">دافئ</span><span class="en">Warm</span></span>
+          </p>
+          <p class="ds">
+            <span class="ar">كيكة التمر العماني مع صوص التوفي والمكسرات المحمصة</span>
+            <span class="en">Omani date cake, rich toffee sauce, roasted nuts</span>
+          </p>
+        </div>
+        <div class="pr">2.500</div>
+      </li>
+      <li class="it">
+        <img src="assets/sweet-tiramisu.jpg" alt="" loading="lazy" decoding="async">
+        <div class="txt">
+          <p class="nm">
+            <span class="ar">غيمة الجبل</span><span class="en">Mountain Cloud</span>
+            <span class="pill"><span class="ar">بارد</span><span class="en">Cold</span></span>
+          </p>
+          <p class="ds">
+            <span class="ar">تيراميسو كلاسيكي بإسبريسو قهوة كهف الريف</span>
+            <span class="en">Classic tiramisu with Al Reef Cave espresso</span>
+          </p>
+        </div>
+        <div class="pr">2.400</div>
+      </li>
+      <li class="it">
+        <img src="assets/sweet-cheesecake.jpg" alt="" loading="lazy" decoding="async">
+        <div class="txt">
+          <p class="nm">
+            <span class="ar">سان سيباستيان تشيز كيك</span><span class="en">San Sebastian Cheesecake</span>
+            <span class="pill"><span class="ar">بارد</span><span class="en">Cold</span></span>
+          </p>
+          <p class="ds">
+            <span class="ar">يقدم مع صوص الشوكولاتة البلجيكية</span>
+            <span class="en">Basque-baked, with Belgian chocolate sauce</span>
+          </p>
+        </div>
+        <div class="pr">2.600</div>
+      </li>
+      <li class="it">
+        <img src="assets/sweet-honey-cake.jpg" alt="" loading="lazy" decoding="async">
+        <div class="txt">
+          <p class="nm">
+            <span class="ar">كيكة العسل الروسية</span><span class="en">Russian Honey Cake</span>
+            <span class="pill"><span class="ar">بارد</span><span class="en">Cold</span></span>
+          </p>
+          <p class="ds">
+            <span class="ar">طبقات كيكة العسل مع كريمة مخملية</span>
+            <span class="en">Layered honey sponge with velvety cream</span>
+          </p>
+        </div>
+        <div class="pr">2.400</div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h">
+      <span class="t ar">المخبوزات والحلويات الصغيرة</span>
+      <span class="t en">Pastries &amp; Bites</span>
+      <span class="n">4</span>
+    </div>
+    <ul class="items">
+      <li class="it">
+        <div class="txt"><p class="nm"><span class="ar">كوكيز بلجيكية</span><span class="en">Belgian Cookies</span></p></div>
+        <div class="pr">0.900</div>
+      </li>
+      <li class="it">
+        <div class="txt"><p class="nm"><span class="ar">براونيز الشوكولاتة</span><span class="en">Fudge Brownies</span></p></div>
+        <div class="pr">1.500</div>
+      </li>
+      <li class="it">
+        <div class="txt">
+          <p class="nm">
+            <span class="ar">سينابون كلاسيك</span><span class="en">Cinnamon Roll</span>
+            <span class="pill"><span class="ar">دافئ</span><span class="en">Warm</span></span>
+          </p>
+        </div>
+        <div class="pr">1.400</div>
+      </li>
+      <li class="it">
+        <div class="txt">
+          <p class="nm">
+            <span class="ar">كرواسون</span><span class="en">Croissant</span>
+            <span class="pill"><span class="ar">لوز أو شوكولاتة</span><span class="en">Almond · Choc.</span></span>
+          </p>
+        </div>
+        <div class="pr">1.300</div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h">
+      <span class="t ar">حلويات باردة إضافية</span>
+      <span class="t en">Chilled Desserts</span>
+      <span class="n">2</span>
+    </div>
+    <ul class="items">
+      <li class="it">
+        <div class="txt"><p class="nm"><span class="ar">بودينغ التمر أو الموز</span><span class="en">Date / Banana Pudding</span></p></div>
+        <div class="pr">1.800</div>
+      </li>
+      <li class="it">
+        <div class="txt"><p class="nm"><span class="ar">ترايفل المانجو أو التوت</span><span class="en">Mango / Berry Trifle</span></p></div>
+        <div class="pr">1.900</div>
+      </li>
+    </ul>
+  </section>
+
+  <div class="pair">
+    <div class="pt ar">ثنائي الكهف</div>
+    <div class="pt en">Cave Pairing</div>
+    <div class="pd">
+      <span class="ar">أي مشروب من مشروبات الكهف الخاصة مع أي حلى من حلويات الكهف الخاصة</span>
+      <span class="en">Any signature drink with any signature sweet</span>
+    </div>
+    <div class="pp">4.500</div>
+  </div>
+
+  <footer class="ft">
+    <div class="ar">الأسعار بالريال العماني وتشمل ضريبة القيمة المضافة</div>
+    <div class="en">Prices in Omani Rial, inclusive of VAT</div>
+    <div class="ar">يرجى إبلاغنا عن أي حساسية غذائية</div>
+    <div class="en">Please tell us about any food allergies</div>
+    <a class="top" href="#coffee">
+      <span class="ar">↑ أعلى القائمة</span><span class="en">↑ Back to top</span>
+    </a>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var html = document.documentElement;
+  var btn = document.getElementById("langbtn");
+
+  function apply(lang) {
+    html.className = "lang-" + lang;
+    html.lang = lang;
+    html.dir = lang === "ar" ? "rtl" : "ltr";
+    // the button offers the OTHER language
+    btn.textContent = lang === "ar" ? "English" : "العربية";
+    try { localStorage.setItem("arc-lang", lang); } catch (e) {}
+  }
+
+  var saved = null;
+  try { saved = localStorage.getItem("arc-lang"); } catch (e) {}
+  apply(saved === "en" || saved === "ar" ? saved : "ar");
+
+  btn.addEventListener("click", function () {
+    apply(html.classList.contains("lang-ar") ? "en" : "ar");
+  });
+
+  // highlight whichever of the two top-level sections is in view
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".jump .chip"));
+  var targets = chips.map(function (c) { return document.querySelector(c.getAttribute("href")); });
+
+  if ("IntersectionObserver" in window) {
+    var seen = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
+      var activeIdx = seen.sweets ? 1 : 0;
+      chips.forEach(function (c, i) { c.classList.toggle("on", i === activeIdx); });
+    }, { rootMargin: "-55px 0px -70% 0px" });
+    targets.forEach(function (t) { if (t) io.observe(t); });
+  }
+})();
+</script>
+</body>
+</html>

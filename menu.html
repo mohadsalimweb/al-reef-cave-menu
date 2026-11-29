@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قهوة كهف الريف · Al Reef Cave Coffee — Menu</title>
+<style>
+  /* ============================================================
+     AL REEF CAVE COFFEE — two-page A4 menu
+     Self-contained: no web fonts, no network. Assets in ./assets
+     Print: 100% scale, margins None, background graphics ON.
+     ============================================================ */
+
+  :root{
+    --ink:#2b1a0f;
+    --ink-soft:#6b4e31;
+    --ink-faint:#8a6c4b;
+    --gold:#a8793a;
+    --paper:#f5ebd7;
+    --paper-deep:#ecdfc4;
+    --rule:rgba(107,78,49,.30);
+    --rule-soft:rgba(107,78,49,.15);
+
+    --serif:"Cormorant Garamond",Baskerville,"Hoefler Text",Garamond,"Times New Roman",serif;
+    --arabic:"Noto Naskh Arabic","Geeza Pro","Al Bayan",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,sans-serif;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+
+  body{
+    background:#19110b;
+    font-family:var(--sans);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    padding:26px 16px 56px;
+  }
+
+  /* ---------------- sheet ---------------- */
+  .sheet{
+    position:relative;
+    width:210mm;
+    height:297mm;
+    margin:0 auto 32px;
+    padding:12mm 13mm 9mm;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    background:
+      radial-gradient(130% 80% at 50% -10%, #fbf4e5 0%, rgba(251,244,229,0) 58%),
+      radial-gradient(90% 60% at 8% 102%, #e4d3b3 0%, rgba(228,211,179,0) 55%),
+      radial-gradient(90% 60% at 94% 98%, #e6d6b8 0%, rgba(230,214,184,0) 52%),
+      linear-gradient(176deg, var(--paper) 0%, var(--paper-deep) 100%);
+    box-shadow:0 26px 60px rgba(0,0,0,.55);
+  }
+
+  .sheet::before{                 /* paper grain */
+    content:"";position:absolute;inset:0;
+    background-image:url("assets/paper.png");
+    background-size:220px 220px;
+    opacity:.5;mix-blend-mode:multiply;pointer-events:none;
+  }
+
+  .sheet::after{                  /* double hairline frame */
+    content:"";position:absolute;inset:6mm;
+    border:1.1px solid rgba(107,78,49,.45);
+    outline:1px solid rgba(168,121,58,.38);
+    outline-offset:1.5mm;
+    pointer-events:none;
+  }
+
+  .inner{position:relative;z-index:2;display:flex;flex-direction:column;flex:1;min-height:0}
+
+  /* ---------------- masthead ---------------- */
+  .mast{text-align:center}
+
+  .mast img.mark{display:block;width:17mm;margin:0 auto .6mm;opacity:.95}
+
+  .mast .ar-name{
+    font-family:var(--arabic);font-weight:700;
+    font-size:17pt;line-height:1.2;color:var(--ink);
+  }
+
+  .mast .en-name{
+    font-family:var(--serif);font-weight:600;
+    font-size:9.6pt;letter-spacing:.4em;text-indent:.4em;
+    text-transform:uppercase;color:var(--ink-soft);margin-top:.6mm;
+  }
+
+  .mast .tagline{
+    margin-top:1.3mm;
+    display:flex;align-items:center;justify-content:center;gap:2.6mm;
+    font-family:var(--serif);font-style:italic;font-size:8.8pt;color:var(--ink-faint);
+  }
+  .mast .tagline .ar{font-family:var(--arabic);font-style:normal;font-size:8.4pt}
+  .mast .tagline i.div{width:12mm;height:1px;background:linear-gradient(90deg,transparent,var(--rule),transparent)}
+
+  .page-label{
+    margin-top:1.4mm;font-family:var(--sans);
+    font-size:6.8pt;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--gold);font-weight:600;
+  }
+
+  /* ---------------- section heads ---------------- */
+  .sec{margin-top:3.3mm}
+
+  .sec-head{display:flex;align-items:center;gap:3mm}
+  .sec-head .bar{flex:1;height:1px;background:var(--rule-soft)}
+  .sec-head .label{display:flex;align-items:baseline;gap:2.8mm;white-space:nowrap}
+  .sec-head .en{
+    font-family:var(--serif);font-weight:700;font-size:10.6pt;
+    letter-spacing:.19em;text-transform:uppercase;color:var(--ink);
+  }
+  .sec-head .ar{font-family:var(--arabic);font-size:10.2pt;font-weight:700;color:var(--ink-soft)}
+
+  .sec.feature .sec-head{
+    background:linear-gradient(180deg,#3b2615,#2b1a0f);
+    border-radius:1.2mm;padding:1.2mm 4.5mm;gap:3.5mm;
+    box-shadow:inset 0 0 0 1px rgba(201,164,106,.35);
+  }
+  .sec.feature .sec-head .bar{background:rgba(201,164,106,.30)}
+  .sec.feature .sec-head .en{color:#f3e5c9}
+  .sec.feature .sec-head .ar{color:#d9bf8e}
+
+  /* ---------------- items ---------------- */
+  ul.items{list-style:none;margin:0;padding:1.8mm 0 0}
+  ul.items.two{display:grid;grid-template-columns:1fr 1fr;column-gap:6mm;row-gap:0}
+  ul.items.two .line .en{font-size:10.6pt}
+  ul.items.two .line .ar{font-size:9.5pt}
+  ul.items.two .price{font-size:10pt;min-width:11mm;margin-left:2.4mm}
+  ul.items.two .dots{min-width:3mm;margin:0 1.8mm}
+
+  li.item{padding:.85mm 0;border-bottom:1px solid var(--rule-soft)}
+  li.item:last-child{border-bottom:0}
+  ul.items.two li.item:nth-last-child(2):nth-child(odd){border-bottom:0}
+
+  /* single-line row with dotted leader */
+  .line{display:flex;align-items:baseline}
+
+  .line .en,.nm-en{
+    font-family:var(--serif);font-weight:600;font-size:11.2pt;line-height:1.22;
+    color:var(--ink);letter-spacing:.012em;
+  }
+
+  .tag{
+    display:inline-block;margin-left:2mm;
+    font-family:var(--sans);font-size:5.9pt;font-weight:600;
+    letter-spacing:.13em;text-transform:uppercase;color:var(--gold);
+    border:1px solid rgba(168,121,58,.5);border-radius:999px;
+    padding:.3mm 1.4mm;vertical-align:.5mm;white-space:nowrap;
+  }
+
+  .dots{
+    flex:1 1 auto;min-width:5mm;
+    border-bottom:1px dotted rgba(107,78,49,.42);
+    margin:0 2.4mm;transform:translateY(-1mm);
+  }
+
+  .line .ar{
+    font-family:var(--arabic);font-size:10pt;font-weight:500;line-height:1.3;
+    color:var(--ink-soft);white-space:nowrap;
+  }
+
+  .price{
+    font-family:var(--serif);font-weight:700;font-size:10.6pt;color:var(--ink);
+    font-variant-numeric:tabular-nums;min-width:13mm;text-align:right;margin-left:3mm;
+  }
+
+  /* bilingual two-column row: EN block | AR block | price */
+  li.item.bi{
+    display:grid;grid-template-columns:1fr 1fr auto;
+    column-gap:6mm;align-items:start;
+  }
+  li.item.bi .col{display:flex;flex-direction:column;min-width:0}
+  li.item.bi .col.ar-col{text-align:right}
+  li.item.bi .nm-ar{
+    font-family:var(--arabic);font-size:10pt;font-weight:600;color:var(--ink-soft);
+    line-height:1.3;
+  }
+  li.item.bi .nm-en{line-height:1.25}
+  li.item.bi .ds{
+    font-family:var(--sans);font-size:7.5pt;line-height:1.4;
+    color:var(--ink-faint);margin-top:.5mm;
+  }
+  li.item.bi .ds.ar{font-family:var(--arabic);font-size:7.8pt;line-height:1.5}
+  li.item.bi .price{margin-left:0;align-self:start;padding-top:.6mm}
+
+  /* ---------------- photo strip ---------------- */
+  .strip{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    gap:3.4mm;margin:3.2mm auto 0;max-width:108mm;
+  }
+  .strip figure{margin:0;text-align:center}
+  .strip img{
+    display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:1mm;
+    box-shadow:0 0 0 1px rgba(107,78,49,.35),
+               0 0 0 2.2px rgba(245,235,215,1),
+               0 0 0 3.1px rgba(168,121,58,.38);
+  }
+  .strip figcaption{
+    margin-top:1.4mm;font-family:var(--sans);
+    font-size:6.1pt;font-weight:600;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--ink-soft);line-height:1.25;
+  }
+  .strip figcaption span{
+    display:block;font-family:var(--arabic);font-size:7pt;font-weight:400;
+    letter-spacing:0;text-transform:none;color:var(--ink-faint);margin-top:.3mm;
+  }
+  .strip.wide{max-width:170mm}
+
+  /* 2x2 photo cards — used for Signature Sweets */
+  .cards{
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:4mm;margin-top:4mm;
+  }
+  .card{
+    margin:0;border:1px solid rgba(107,78,49,.28);
+    border-radius:1.6mm;overflow:hidden;
+    background:rgba(255,255,255,.34);
+    box-shadow:0 1px 3px rgba(60,40,20,.07);
+  }
+  .card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 58%}
+  .card .cb{padding:2.2mm 3.2mm 2.4mm}
+  .card .ct{display:flex;align-items:baseline;gap:2mm}
+  .card .ct .en{
+    font-family:var(--serif);font-weight:600;font-size:11.6pt;
+    color:var(--ink);line-height:1.2;
+  }
+  .card .ct .pr{
+    margin-inline-start:auto;font-family:var(--serif);font-weight:700;
+    font-size:11pt;color:var(--ink);font-variant-numeric:tabular-nums;
+  }
+  .card .ca{
+    font-family:var(--arabic);font-size:10.2pt;font-weight:600;
+    color:var(--ink-soft);margin-top:.5mm;line-height:1.3;
+  }
+  .card .cd{
+    font-family:var(--sans);font-size:7.4pt;line-height:1.4;
+    color:var(--ink-faint);margin-top:1.1mm;
+  }
+  .card .cd.ar{font-family:var(--arabic);font-size:7.8pt;line-height:1.5;margin-top:.4mm}
+  .strip.pair{grid-template-columns:repeat(2,1fr);gap:5mm;max-width:118mm}
+
+  /* page 2 has room to breathe now — looser rows, easier to scan */
+  .sheet.airy li.item{padding:1.7mm 0}
+  .sheet.airy .sec{margin-top:5mm}
+  .sheet.airy ul.items{padding-top:2.6mm}
+
+  /* ---------------- extras / pairing / footer ---------------- */
+  .spacer{flex:1 1 auto;min-height:2mm}
+
+  .extras{
+    margin-top:3.4mm;border:1px solid var(--rule);border-radius:1.2mm;
+    padding:2.2mm 4mm;background:rgba(255,255,255,.26);
+  }
+  .extras .ttl{
+    display:flex;align-items:baseline;gap:2.4mm;font-family:var(--serif);
+    font-weight:700;font-size:9pt;letter-spacing:.19em;text-transform:uppercase;color:var(--ink);
+  }
+  .extras .ttl .ar{
+    font-family:var(--arabic);font-size:8.6pt;letter-spacing:0;
+    text-transform:none;color:var(--ink-soft);
+  }
+  ul.exrows{list-style:none;margin:0;padding:1.2mm 0 0}
+  ul.exrows li{padding:.28mm 0}
+  ul.exrows .line .en{
+    font-family:var(--sans);font-weight:400;font-size:7.8pt;
+    letter-spacing:.01em;color:var(--ink-soft);
+  }
+  ul.exrows .line .ar{font-family:var(--arabic);font-size:8pt;font-weight:400;color:var(--ink-soft)}
+  ul.exrows .dots{min-width:4mm;margin:0 2.2mm;transform:translateY(-.6mm)}
+  ul.exrows .price{
+    font-family:var(--sans);font-weight:600;font-size:7.8pt;
+    color:var(--ink);min-width:12mm;margin-left:2.5mm;
+  }
+
+  .pairing{
+    margin-top:4.5mm;display:flex;align-items:center;gap:4.5mm;
+    background:linear-gradient(180deg,#3b2615,#2b1a0f);
+    border-radius:1.2mm;padding:3mm 4.5mm;
+    box-shadow:inset 0 0 0 1px rgba(201,164,106,.35);color:#f3e5c9;
+  }
+  .pairing .t{
+    font-family:var(--serif);font-weight:700;font-size:10.4pt;
+    letter-spacing:.19em;text-transform:uppercase;white-space:nowrap;
+  }
+  .pairing .t span{
+    display:block;font-family:var(--arabic);font-size:9.2pt;font-weight:400;
+    letter-spacing:0;text-transform:none;color:#d9bf8e;margin-top:.3mm;
+  }
+  .pairing .d{flex:1;font-size:7.5pt;line-height:1.45;color:#cdb389}
+  .pairing .d .ar{
+    display:block;direction:rtl;font-family:var(--arabic);
+    font-size:7.8pt;margin-top:.4mm;
+  }
+  .pairing .p{
+    font-family:var(--serif);font-weight:700;font-size:14pt;color:#f3e5c9;
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+
+  .foot{
+    margin-top:2.8mm;display:flex;align-items:center;justify-content:space-between;gap:4mm;
+    border-top:1px solid var(--rule-soft);padding-top:2.2mm;
+    font-size:6.4pt;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-faint);
+  }
+  .foot .mid{font-family:var(--arabic);font-size:7.6pt;letter-spacing:0;text-transform:none}
+
+  /* ---------------- print ---------------- */
+  @page{size:A4;margin:0}
+
+  @media print{
+    body{background:#fff;padding:0}
+    .sheet{
+      margin:0;box-shadow:none;
+      break-after:page;page-break-after:always;
+      -webkit-print-color-adjust:exact;print-color-adjust:exact;
+    }
+    .sheet:last-of-type{break-after:auto;page-break-after:auto}
+    .screen-note{display:none}
+  }
+
+  .screen-note{
+    max-width:210mm;margin:0 auto 20px;font-size:12px;line-height:1.6;
+    color:#b99a73;text-align:center;letter-spacing:.04em;
+  }
+  .screen-note code{color:#e0c69d}
+</style>
+</head>
+<body>
+
+<p class="screen-note">
+  Two A4 pages — print or “Save as PDF” at 100% scale, margins <code>None</code>, background graphics <code>on</code>.
+</p>
+
+<!-- ======================= PAGE 1 — COFFEE ======================= -->
+<section class="sheet">
+ <div class="inner">
+
+  <header class="mast">
+    <img class="mark" src="assets/mark.png" alt="">
+    <div class="ar-name" dir="rtl">قهوة كهف الريف</div>
+    <div class="en-name">Al Reef Cave Coffee</div>
+    <div class="tagline">
+      <i class="div"></i>
+      <span>From the heart of the mountain</span>
+      <span class="ar" dir="rtl">من قلب الجبل</span>
+      <i class="div"></i>
+    </div>
+    <div class="page-label">Coffee · القهوة</div>
+  </header>
+
+  <!-- ---- Signature drinks ---- -->
+  <div class="sec feature">
+    <div class="sec-head">
+      <span class="label">
+        <span class="en">Signature Drinks</span>
+        <span class="ar" dir="rtl">مشروبات الكهف الخاصة</span>
+      </span>
+      <span class="bar"></span>
+    </div>
+    <ul class="items">
+      <li class="item bi">
+        <div class="col">
+          <span class="nm-en">The Cave Signature<span class="tag">Hot</span></span>
+          <span class="ds">Double espresso, steamed milk, date syrup or salted caramel</span>
+        </div>
+        <div class="col ar-col" dir="rtl">
+          <span class="nm-ar">قهوة الكهف</span>
+          <span class="ds ar">إسبريسو مزدوج مع حليب مبخر ودبس التمر أو الكراميل المملح</span>
+        </div>
+        <div class="price">2.200</div>
+      </li>
+      <li class="item bi">
+        <div class="col">
+          <span class="nm-en">Al Hamra Dawn<span class="tag">Iced</span></span>
+          <span class="ds">Espresso, sweetened milk, saffron, mountain rose water</span>
+        </div>
+        <div class="col ar-col" dir="rtl">
+          <span class="nm-ar">فجر الحمراء</span>
+          <span class="ds ar">إسبريسو وحليب محلى بالزعفران وماء الورد الجبلي</span>
+        </div>
+        <div class="price">2.400</div>
+      </li>
+      <li class="item bi">
+        <div class="col">
+          <span class="nm-en">Mountain Mist<span class="tag">Iced</span></span>
+          <span class="ds">Cold brew over ice, cardamom, orange zest</span>
+        </div>
+        <div class="col ar-col" dir="rtl">
+          <span class="nm-ar">ندى الجبل</span>
+          <span class="ds ar">قهوة مقطرة باردة مع الهيل وقشر البرتقال</span>
+        </div>
+        <div class="price">2.200</div>
+      </li>
+      <li class="item bi">
+        <div class="col">
+          <span class="nm-en">Valley Breeze<span class="tag">Iced</span></span>
+          <span class="ds">Specialty cold coffee, bright citrus notes</span>
+        </div>
+        <div class="col ar-col" dir="rtl">
+          <span class="nm-ar">نسيم الوادي</span>
+          <span class="ds ar">قهوة مختصة باردة بإيحاءات حمضية</span>
+        </div>
+        <div class="price">2.300</div>
+      </li>
+    </ul>
+
+    <div class="strip">
+      <figure>
+        <img src="assets/drink-cave-signature.jpg" alt="The Cave Signature">
+        <figcaption>Cave Signature<span dir="rtl">قهوة الكهف</span></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/drink-al-hamra-dawn.jpg" alt="Al Hamra Dawn">
+        <figcaption>Al Hamra Dawn<span dir="rtl">فجر الحمراء</span></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/drink-mountain-mist.jpg" alt="Mountain Mist">
+        <figcaption>Mountain Mist<span dir="rtl">ندى الجبل</span></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/drink-valley-breeze.jpg" alt="Valley Breeze">
+        <figcaption>Valley Breeze<span dir="rtl">نسيم الوادي</span></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- ---- Black & filter ---- -->
+  <div class="sec">
+    <div class="sec-head">
+      <span class="bar"></span>
+      <span class="label">
+        <span class="en">Black &amp; Filter</span>
+        <span class="ar" dir="rtl">القهوة السوداء والمقطرة</span>
+      </span>
+      <span class="bar"></span>
+    </div>
+    <ul class="items">
+      <li class="item">
+        <div class="line">
+          <span class="en">Espresso<span class="tag">Hot</span></span>
+          <span class="dots"></span>
+          <span class="ar" dir="rtl">إسبريسو</span>
+          <span class="price">1.000</span>
+        </div>
+      </li>
+      <li class="item">
+        <div class="line">
+          <span class="en">Americano<span class="tag">Hot · Iced</span></span>
+          <span class="dots"></span>
+          <span class="ar" dir="rtl">أمريكانو</span>
+          <span class="price">1.200</span>
+        </div>
+      </li>
+      <li class="item bi">
+        <div class="col">
+          <span class="nm-en">Rock Shadow<span class="tag">Hot · Iced</span></span>
+          <span class="ds">Rich roasted americano with chocolate and nutty notes</span>
+        </div>
+        <div class="col ar-col" dir="rtl">
+          <span class="nm-ar">ظل الصخر</span>
+          <span class="ds ar">أمريكانو محمص غني بإيحاءات الشوكولاتة والمكسرات</span>
+        </div>
+        <div class="price">1.500</div>
+      </li>
+      <li class="item">
+        <div class="line">
+          <span class="en">V60<span class="tag">Hot · Iced</span></span>
+          <span class="dots"></span>
+          <span class="ar" dir="rtl">في ٦٠</span>
+          <span class="price">1.900</span>
+        </div>
+      </li>
+      <li class="item">
+        <div class="line">
+          <span class="en">Chemex<span class="tag">For Two</span></span>
+          <span class="dots"></span>
+          <span class="ar" dir="rtl">كيمكس</span>
+          <span class="price">2.400</span>
+        </div>
+      </li>
+      <li class="item">
+        <div class="line">
+          <span class="en">Cold Brew<span class="tag">Iced</span></span>
+          <span class="dots"></span>
+          <span class="ar" dir="rtl">كولد برو</span>
+          <span class="price">1.700</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ---- Milk based ---- -->
+  <div class="sec">
+    <div class="sec-head">
+      <span class="bar"></span>
+      <span class="label">
+        <span class="en">Milk-Based</span>
+        <span class="ar" dir="rtl">قهوة الحليب</span>
+      </span>
+      <span class="bar"></span>
+    </div>
+    <ul class="items two">
+      <li class="item">
+        <div class="line">
+          <span class="en">Al Reef Cortado</span>
+          <span class="dots"></span>
+          <span class="ar" dir="rtl">كورتادو الريف</span>
+          <span class="price">1.400</span>
+        </div>
+      </li>
+      <li class="item">
+        <div class="line">
+          <span class="en">Café Latte</span>
+          <span class="dots"></span>
+          <span class="ar" dir="rtl">لاتيه</span>
+          <span class="price">1.700</span>
+        </div>
+      </li>
+      <li class="item">
+        <div class="line">
+          <span class="en">Flat White</span>
+          <span class="dots"></span>
+          <span class="ar" dir="rtl">فلات وايت</span>
+          <span class="price">1.600</span>
+        </div>
+      </li>
+      <li class="item">
+        <div class="line">
+          <span class="en">Spanish Latte</span>
+          <span class="dots"></span>
+          <span class="ar" dir="rtl">سبانش لاتيه</span>
+          <span class="price">1.900</span>
+        </div>
+      </li>
+      <li class="item">
+        <div class="line">
+          <span class="en">Cappuccino</span>
+          <span class="dots"></span>
+          <span class="ar" dir="rtl">كابتشينو</span>
+          <span class="price">1.600</span>
+        </div>
+      </li>
+      <li class="item">
+        <div class="line">
+          <span class="en">Iced White Mocha</span>
+          <span class="dots"></span>
+          <span class="ar" dir="rtl">آيس شيكن وايت موكا</span>
+          <span class="price">2.100</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ===== PROPOSED — not on the original boards. Delete this whole block if not served ===== -->
+  <div class="sec">
+    <div class="sec-head">
+      <span class="bar"></span>
+      <span class="label">
+        <span class="en">Not Coffee</span>
+        <span class="ar" dir="rtl">من غير قهوة</span>
+      </span>
+      <span class="bar"></span>
+    </div>
+    <ul class="items two">
+      <li class="item">
+        <div class="line">
+          <span class="en">Omani Karak<span class="tag">Hot</span></span>
+          <span class="dots"></span>
+          <span class="ar" dir="rtl">كرك عماني</span>
+          <span class="price">0.800</span>
+        </div>
+      </li>
+      <li class="item">
+        <div class="line">
+          <span class="en">Matcha Latte<span class="tag">Hot · Iced</span></span>
+          <span class="dots"></span>
+          <span class="ar" dir="rtl">ماتشا لاتيه</span>
+          <span class="price">2.000</span>
+        </div>
+      </li>
+      <li class="item">
+        <div class="line">
+          <span class="en">Mountain Herb Tea<span class="tag">Hot</span></span>
+          <span class="dots"></span>
+          <span class="ar" dir="rtl">شاي أعشاب الجبل</span>
+          <span class="price">1.200</span>
+        </div>
+      </li>
+      <li class="item">
+        <div class="line">
+          <span class="en">Lemon &amp; Mint<span class="tag">Iced</span></span>
+          <span class="dots"></span>
+          <span class="ar" dir="rtl">ليمون ونعناع</span>
+          <span class="price">1.500</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <!-- ===== /PROPOSED ===== -->
+
+  <div class="spacer"></div>
+
+  <div class="extras">
+    <div class="ttl">
+      <span>Extras</span>
+      <span class="ar" dir="rtl">الإضافات</span>
+    </div>
+    <ul class="items exrows">
+      <li>
+        <div class="line">
+          <span class="en">Oat · Almond · Lactose-free milk</span>
+          <span class="dots"></span>
+          <span class="ar" dir="rtl">حليب الشوفان · اللوز · خالي من اللاكتوز</span>
+          <span class="price">+0.200</span>
+        </div>
+      </li>
+      <li>
+        <div class="line">
+          <span class="en">Date syrup · Vanilla · Caramel</span>
+          <span class="dots"></span>
+          <span class="ar" dir="rtl">دبس التمر · فانيليا · كاراميل</span>
+          <span class="price">+0.150</span>
+        </div>
+      </li>
+      <li>
+        <div class="line">
+          <span class="en">Saffron · Mountain rose water</span>
+          <span class="dots"></span>
+          <span class="ar" dir="rtl">زعفران · ماء الورد الجبلي</span>
+          <span class="price">+0.300</span>
+        </div>
+      </li>
+      <li>
+        <div class="line">
+          <span class="en">Extra espresso shot</span>
+          <span class="dots"></span>
+          <span class="ar" dir="rtl">جرعة إسبريسو إضافية</span>
+          <span class="price">+0.300</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    <span>Prices in Omani Rial · incl. VAT</span>
+    <span class="mid" dir="rtl">الأسعار بالريال العماني وتشمل ضريبة القيمة المضافة</span>
+    <span>1 / 2</span>
+  </div>
+
+ </div>
+</section>
+
+<!-- ======================= PAGE 2 — SWEETS ======================= -->
+<section class="sheet airy">
+ <div class="inner">
+
+  <header class="mast">
+    <img class="mark" src="assets/mark.png" alt="">
+    <div class="ar-name" dir="rtl">قهوة كهف الريف</div>
+    <div class="en-name">Al Reef Cave Sweets</div>
+    <div class="tagline">
+      <i class="div"></i>
+      <span>Baked in the shade of the rock</span>
+      <span class="ar" dir="rtl">من ظل الصخر</span>
+      <i class="div"></i>
+    </div>
+    <div class="page-label">Sweets · الحلويات</div>
+  </header>
+
+  <!-- ---- Signature sweets ---- -->
+  <div class="sec feature">
+    <div class="sec-head">
+      <span class="label">
+        <span class="en">Signature Sweets</span>
+        <span class="ar" dir="rtl">حلويات الكهف الخاصة</span>
+      </span>
+      <span class="bar"></span>
+    </div>
+    <div class="cards">
+      <figure class="card">
+        <img src="assets/sweet-date-rock.jpg" alt="Date Rock">
+        <div class="cb">
+          <div class="ct">
+            <span class="en">Date Rock<span class="tag">Warm</span></span>
+            <span class="pr">2.500</span>
+          </div>
+          <div class="ca" dir="rtl">صخرة التمر</div>
+          <div class="cd">Omani date cake, rich toffee sauce, roasted nuts</div>
+          <div class="cd ar" dir="rtl">كيكة التمر العماني مع صوص التوفي والمكسرات المحمصة</div>
+        </div>
+      </figure>
+      <figure class="card">
+        <img src="assets/sweet-tiramisu.jpg" alt="Mountain Cloud">
+        <div class="cb">
+          <div class="ct">
+            <span class="en">Mountain Cloud<span class="tag">Cold</span></span>
+            <span class="pr">2.400</span>
+          </div>
+          <div class="ca" dir="rtl">غيمة الجبل</div>
+          <div class="cd">Classic tiramisu with Al Reef Cave espresso</div>
+          <div class="cd ar" dir="rtl">تيراميسو كلاسيكي بإسبريسو قهوة كهف الريف</div>
+        </div>
+      </figure>
+      <figure class="card">
+        <img src="assets/sweet-cheesecake.jpg" alt="San Sebastian Cheesecake">
+        <div class="cb">
+          <div class="ct">
+            <span class="en">San Sebastian<span class="tag">Cold</span></span>
+            <span class="pr">2.600</span>
+          </div>
+          <div class="ca" dir="rtl">سان سيباستيان تشيز كيك</div>
+          <div class="cd">Basque-baked, with Belgian chocolate sauce</div>
+          <div class="cd ar" dir="rtl">يقدم مع صوص الشوكولاتة البلجيكية</div>
+        </div>
+      </figure>
+      <figure class="card">
+        <img src="assets/sweet-honey-cake.jpg" alt="Russian Honey Cake">
+        <div class="cb">
+          <div class="ct">
+            <span class="en">Russian Honey<span class="tag">Cold</span></span>
+            <span class="pr">2.400</span>
+          </div>
+          <div class="ca" dir="rtl">كيكة العسل الروسية</div>
+          <div class="cd">Layered honey sponge with velvety cream</div>
+          <div class="cd ar" dir="rtl">طبقات كيكة العسل مع كريمة مخملية</div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <!-- ---- Pastries ---- -->
+  <div class="sec">
+    <div class="sec-head">
+      <span class="bar"></span>
+      <span class="label">
+        <span class="en">Pastries &amp; Bites</span>
+        <span class="ar" dir="rtl">المخبوزات والحلويات الصغيرة</span>
+      </span>
+      <span class="bar"></span>
+    </div>
+    <ul class="items two">
+      <li class="item">
+        <div class="line">
+          <span class="en">Belgian Cookies</span>
+          <span class="dots"></span>
+          <span class="ar" dir="rtl">كوكيز بلجيكية</span>
+          <span class="price">0.900</span>
+        </div>
+      </li>
+      <li class="item">
+        <div class="line">
+          <span class="en">Cinnamon Roll<span class="tag">Warm</span></span>
+          <span class="dots"></span>
+          <span class="ar" dir="rtl">سينابون كلاسيك</span>
+          <span class="price">1.400</span>
+        </div>
+      </li>
+      <li class="item">
+        <div class="line">
+          <span class="en">Fudge Brownies</span>
+          <span class="dots"></span>
+          <span class="ar" dir="rtl">براونيز الشوكولاتة</span>
+          <span class="price">1.500</span>
+        </div>
+      </li>
+      <li class="item">
+        <div class="line">
+          <span class="en">Croissant<span class="tag">Almond · Choc.</span></span>
+          <span class="dots"></span>
+          <span class="ar" dir="rtl">كرواسون</span>
+          <span class="price">1.300</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ---- Chilled ---- -->
+  <div class="sec">
+    <div class="sec-head">
+      <span class="bar"></span>
+      <span class="label">
+        <span class="en">Chilled Desserts</span>
+        <span class="ar" dir="rtl">حلويات باردة إضافية</span>
+      </span>
+      <span class="bar"></span>
+    </div>
+    <ul class="items two">
+      <li class="item">
+        <div class="line">
+          <span class="en">Date / Banana Pudding</span>
+          <span class="dots"></span>
+          <span class="ar" dir="rtl">بودينغ التمر أو الموز</span>
+          <span class="price">1.800</span>
+        </div>
+      </li>
+      <li class="item">
+        <div class="line">
+          <span class="en">Mango / Berry Trifle</span>
+          <span class="dots"></span>
+          <span class="ar" dir="rtl">ترايفل المانجو أو التوت</span>
+          <span class="price">1.900</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="spacer"></div>
+
+  <div class="pairing">
+    <div class="t">Cave Pairing<span dir="rtl">ثنائي الكهف</span></div>
+    <div class="d">
+      Any signature drink with any signature sweet
+      <span class="ar" dir="rtl">أي مشروب من مشروبات الكهف الخاصة مع أي حلى من حلويات الكهف الخاصة</span>
+    </div>
+    <div class="p">4.500</div>
+  </div>
+
+  <div class="foot">
+    <span>Allergens on request</span>
+    <span class="mid" dir="rtl">يرجى إبلاغنا عن أي حساسية غذائية</span>
+    <span>2 / 2</span>
+  </div>
+
+ </div>
+</section>
+
+</body>
+</html>
