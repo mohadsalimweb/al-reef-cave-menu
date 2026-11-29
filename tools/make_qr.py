@@ -19,7 +19,7 @@ sys.path.insert(0, "/Users/malshuaili/Library/Python/3.14/lib/python/site-packag
 
 import qrcode
 from qrcode.constants import ERROR_CORRECT_H
-from PIL import Image
+from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "qr")
@@ -29,9 +29,14 @@ INK = (43, 26, 15)
 PAPER = (245, 235, 215)
 SIZE = 2000          # final png edge, px
 LOGO_FRACTION = 0.21  # logo width as a share of the QR edge
+PLATE_RATIO = 1.30    # plate diameter as a multiple of logo width.
+                      # 1.46 looked better but covered 7.4% of the code and
+                      # stopped decoding at full resolution; 1.30 is 5.9%
+                      # and passes 120px-2000px. Re-run tools/qr_sweep.py
+                      # if you change either number.
 
 
-def build(url, ink, bg, with_logo):
+def build(url, ink, bg, with_logo, flatten=False):
     qr = qrcode.QRCode(version=None, error_correction=ERROR_CORRECT_H,
                        box_size=10, border=3)
     qr.add_data(url)
@@ -40,21 +45,23 @@ def build(url, ink, bg, with_logo):
     img = img.resize((SIZE, SIZE), Image.NEAREST)
 
     if with_logo and os.path.exists(MARK):
-        mark = Image.open(MARK).convert("RGBA")
-        mark = mark.crop(mark.getbbox())
         lw = int(SIZE * LOGO_FRACTION)
-        lh = max(1, int(mark.height * lw / mark.width))
-        mark = mark.resize((lw, lh), Image.LANCZOS)
-
-        # solid paper plate behind the mark so modules never show through
-        pad = int(lw * 0.16)
-        plate = Image.new("RGB", (lw + pad * 2, lh + pad * 2), bg)
-        px, py = (SIZE - plate.width) // 2, (SIZE - plate.height) // 2
-        img.paste(plate, (px, py))
-
-        tinted = Image.new("RGBA", mark.size, ink + (255,))
-        tinted.putalpha(mark.split()[-1])
-        img.paste(tinted, (px + pad, py + pad), tinted)
+        if flatten:                      # plain single-colour variant
+            mark = Image.open(MARK).convert("RGBA")
+            mark = mark.crop(mark.getbbox())
+            lh = max(1, int(mark.height * lw / mark.width))
+            mark = mark.resize((lw, lh), Image.LANCZOS)
+            pad = int(lw * 0.16)
+            plate = Image.new("RGB", (lw + pad * 2, lh + pad * 2), bg)
+            px, py = (SIZE - plate.width) // 2, (SIZE - plate.height) // 2
+            img.paste(plate, (px, py))
+            art = Image.new("RGBA", mark.size, ink + (255,))
+            art.putalpha(mark.split()[-1])
+            img.paste(art, (px + pad, py + pad), art)
+        else:
+            badge = logo_badge(MARK, ink, bg, lw)
+            img.paste(badge, ((SIZE - badge.width) // 2,
+                              (SIZE - badge.height) // 2), badge)
 
     return qr, img
 
@@ -155,6 +162,53 @@ CARD = """<!DOCTYPE html>
 </html>
 """
 
+
+
+def logo_badge(mark_path, ink, bg, logo_px):
+    """Centre art for the QR: contrast-boosted cave on a soft round plate.
+
+    The flat artwork reads as a brown lump at 20 mm, so the cave mouth is
+    pushed to near-black and the rock lifted, which is what makes the arch
+    legible once the code is small.
+    """
+    sys.path.insert(0, "/Users/malshuaili/Library/Python/3.14/lib/python/site-packages")
+    import numpy as np
+
+    m = Image.open(mark_path).convert("RGBA")
+    m = m.crop(m.getbbox())
+    h = max(1, int(m.height * logo_px / m.width))
+    m = m.resize((logo_px, h), Image.LANCZOS)
+
+    a = np.array(m).astype(float)
+    rgb = a[:, :, :3]
+
+    # A gentle S-curve, applied to every pixel: no masks. Thresholding the
+    # dark pixels looked obvious but caught the rock's own shadows too, so
+    # the whole thing turned into a black lump. This keeps the warm browns
+    # and just widens the gap between the rock and the void inside it.
+    x = rgb / 255.0
+    x = np.clip((x - 0.42) * 1.22 + 0.44, 0.0, 1.0)
+    rgb = x * 255.0
+
+    mean = rgb.mean(axis=2, keepdims=True)
+    rgb = np.clip(mean + (rgb - mean) * 1.08, 0, 255)   # keep the greens green
+
+    a[:, :, :3] = np.clip(rgb, 0, 255)
+    art = Image.fromarray(a.astype("uint8"))
+
+    # soft round plate, slightly wider than the art, with a thin ring
+    d = int(logo_px * PLATE_RATIO)
+    ss = 4                                       # supersample for smooth edges
+    plate = Image.new("RGBA", (d * ss, d * ss), bg + (0,))
+    dr = ImageDraw.Draw(plate)
+    dr.ellipse([0, 0, d * ss - 1, d * ss - 1], fill=bg + (255,))
+    ring = max(1, int(d * ss * 0.016))
+    dr.ellipse([ring, ring, d * ss - 1 - ring, d * ss - 1 - ring],
+               outline=ink + (90,), width=ring)
+    plate = plate.resize((d, d), Image.LANCZOS)
+
+    plate.paste(art, ((d - logo_px) // 2, (d - art.height) // 2), art)
+    return plate
 
 if __name__ == "__main__":
     main()

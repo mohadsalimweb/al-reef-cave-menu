@@ -36,9 +36,33 @@ python3 -I tools/make_qr.py "https://your-url-here"
 
 which rewrites everything in `qr/`, table card included.
 
-**Print the QR at 25 mm or larger.** Verified to decode from 120 px up
-(`tools/verify_qr.py`); error correction is H (~30% redundancy) so the
-centre logo never costs you a scan.
+**Print the QR at 25 mm or larger.** Verified to decode at 120, 180,
+300, 600, 1000 and 2000 px (`tools/verify_qr.py`); error correction is H
+(~30% redundancy) so the centre logo never costs you a scan.
+
+**The centre badge.** The flat logo read as a brown lump at 20 mm, so
+`logo_badge()` in `tools/make_qr.py` applies a gentle S-curve that widens
+the gap between the rock and the void inside it, then sits the art on a
+soft round plate with a thin ring. The curve is deliberately maskless —
+thresholding the dark pixels also caught the rock's own shadows and
+turned the whole thing black.
+
+Two numbers control it, and **they interact with scanning**:
+
+| | value | note |
+|---|---|---|
+| `LOGO_FRACTION` | 0.21 | logo width ÷ QR width |
+| `PLATE_RATIO` | 1.30 | plate diameter ÷ logo width |
+
+Together they cover 5.9% of the code. A plate of 1.46 looked better but
+covered 7.4% and **stopped decoding at full resolution** — it still
+scanned once downscaled, which is exactly the kind of bug that ships.
+If you change either number, re-run `tools/qr_sweep.py`, which sweeps
+combinations and prints coverage plus a pass/fail grid per size.
+
+`qr/logo-size-options.png` compares the logo at 13% / 21% / 30% side by
+side. All three scan; at 13% the arch is too small to read as a cave,
+which is why 21% is the shipped default.
 
 **Point the QR at a URL you will still control in three years.** Table
 cards are expensive to reprint. If there is any chance of changing host,
