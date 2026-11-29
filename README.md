@@ -1,4 +1,4 @@
-# قهوة كهف الريف · Al Reef Cave Coffee — menu
+# قهوة كهف الريف · Kahf Al Reef Coffee — menu
 
 Built from the 11 WhatsApp photos (9 food shots + your 2 draft menu boards).
 Three deliverables that share one set of prices:
@@ -68,23 +68,43 @@ Times; Arabic falls back Noto Naskh → Geeza Pro → Al Bayan.
 ## Decisions to confirm
 
 1. **Prices are my suggestions**, not yours — your boards left every
-   price as `.. OMR`. Benchmarked against Omani specialty cafés. Sanity
-   check the margins before printing.
+   price as `.. OMR`. Capped at **2.000 OMR** per your instruction, so
+   the ladder runs 0.600 (karak) to 2.000 (Al Hamra Dawn, Chemex, San
+   Sebastian). Sanity check the margins before printing — at 2.000 max,
+   a 2-rial cheesecake slice has to cover ingredients, labour and rent.
 2. **VAT line** says prices include VAT. Change or delete if you price
    ex-VAT.
 3. **"Not Coffee"** (karak, matcha, herb tea, lemon & mint) was not on
    your boards — I added it so a non-coffee table isn't lost. Wrapped in
    `<!-- PROPOSED -->` in both files; delete if you don't serve it.
 4. **"Cave Pairing" 4.500** is also new — an upsell you didn't list.
-5. **Brand name conflicts in your own material**: the printed glassware
-   says *KAHF AL REEF COFFEE*, the draft boards say *AL REEF CAVE
-   COFFEE* / *AL REEF CAVE SWEETS*. I followed the boards. Pick one.
-6. **The logo is pixel-traced** from the board photo (158 × 93 px,
-   luminance-keyed to transparent). Fine at the sizes used here, but get
-   the vector original before any large-format print.
+5. **Brand name — settled.** The carved wooden sign reads *KAHF AL REEF
+   COFFEE*, matching the printed glassware, so both menus now say
+   **Kahf Al Reef Coffee** / **Kahf Al Reef Sweets**. The draft boards'
+   "Al Reef Cave Coffee" is gone everywhere.
+6. **Logo — now the real artwork.** Your colour cave logo, white
+   background keyed to transparent (`assets/mark.png` 760 px,
+   `docs/assets/mark.png` 300 px). It replaced the version I had traced
+   out of the board photo. Source was 266 × 151 px, so it is upscaled —
+   still get the vector original before large-format print.
+7. **Jebel Sunset / غروب الجبل** — the karkadeh (hibiscus) drink, 1.500,
+   added as the fifth signature drink. Name is mine; karkadeh is dried
+   hibiscus steeped and served iced, deep crimson and tart. Yours is
+   served with mint, pineapple and strawberry. Tagged `No Coffee` since
+   it is caffeine-free.
+8. **Photo retouched.** The karkadeh shot had a watermark over the glass.
+   I removed the two **text** lines by Poisson-cloning clean drink
+   texture over them (`tools/fix_karkadeh.py`) and **kept the small cave
+   logo**, since your other photos show the logo on the glass. Say if
+   you want the logo gone too. Original is in `incoming/`.
+9. **Cave Pairing removed.** It was my invention, not on your boards, and
+   a drink-plus-sweet bundle cannot sit under a 2.000 cap without
+   selling ~3.800 of product at a loss. The CSS is still there, so
+   restoring the band is a paste job if you want it at ~3.200.
 
 ## What was cut, and why
 
+- **Cave Pairing** — see above.
 - **Cakes & Cheesecakes** as a section — your call. Carrot & Walnut and
   Fudge Chocolate went with it; San Sebastian and Russian Honey moved
   into Signature Sweets because they are photographed.
@@ -107,6 +127,16 @@ Times; Arabic falls back Noto Naskh → Geeza Pro → Al Bayan.
   `كوكيز بلجيكية`.
 
 One photo crop is unused: `assets/drink-latte.jpg`.
+
+## Can anyone change these files on GitHub?
+
+No. The repo is public, so anyone can **read** and copy it, but only you
+(and collaborators you add explicitly) can push. An outsider can fork it
+or open a pull request — a suggestion that sits in a queue until you
+merge it. Nobody can edit the live menu.
+
+If you'd rather it not be publicly readable at all, GitHub Pages on a
+private repo needs a paid plan; the alternative is any ordinary web host.
 
 ## On faking the missing four photos
 
