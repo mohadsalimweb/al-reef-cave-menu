@@ -75,7 +75,7 @@
   /* ---------------- masthead ---------------- */
   .mast{text-align:center}
 
-  .mast img.mark{display:block;width:17.5mm;margin:0 auto .5mm;opacity:1}
+  .mast img.mark{display:block;width:16mm;margin:0 auto .4mm;opacity:1}
 
   .mast .ar-name{
     font-family:var(--arabic);font-weight:700;
@@ -103,7 +103,7 @@
   }
 
   /* ---------------- section heads ---------------- */
-  .sec{margin-top:2.8mm}
+  .sec{margin-top:2.5mm}
 
   .sec-head{display:flex;align-items:center;gap:3mm}
   .sec-head .bar{flex:1;height:1px;background:var(--rule-soft)}
@@ -131,7 +131,7 @@
   ul.items.two .price{font-size:10pt;min-width:11mm;margin-left:2.4mm}
   ul.items.two .dots{min-width:3mm;margin:0 1.8mm}
 
-  li.item{padding:.7mm 0;border-bottom:1px solid var(--rule-soft)}
+  li.item{padding:.58mm 0;border-bottom:1px solid var(--rule-soft)}
   li.item:last-child{border-bottom:0}
   ul.items.two li.item:nth-last-child(2):nth-child(odd){border-bottom:0}
 
@@ -211,8 +211,8 @@
 
   /* 2x2 photo cards — used for Signature Sweets */
   .cards{
-    display:grid;grid-template-columns:1fr 1fr;
-    gap:4mm;margin-top:4mm;
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:3.6mm;margin-top:3.6mm;
   }
   .card{
     margin:0;border:1px solid rgba(107,78,49,.28);
@@ -220,26 +220,33 @@
     background:rgba(255,255,255,.34);
     box-shadow:0 1px 3px rgba(60,40,20,.07);
   }
-  .card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 58%}
-  .card .cb{padding:2.2mm 3.2mm 2.4mm}
+  .card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 56%}
+  .card .cb{padding:1.8mm 2.4mm 2mm}
   .card .ct{display:flex;align-items:baseline;gap:2mm}
+  .card .ct{justify-content:space-between}
   .card .ct .en{
-    font-family:var(--serif);font-weight:600;font-size:11.6pt;
-    color:var(--ink);line-height:1.2;
+    font-family:var(--serif);font-weight:600;font-size:9.8pt;
+    color:var(--ink);line-height:1.18;
   }
   .card .ct .pr{
     margin-inline-start:auto;font-family:var(--serif);font-weight:700;
-    font-size:11pt;color:var(--ink);font-variant-numeric:tabular-nums;
+    font-size:9.6pt;color:var(--ink);font-variant-numeric:tabular-nums;
+    padding-inline-start:1.5mm;
   }
+  .card .cl{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:1.5mm;margin-top:.3mm;
+  }
+  .card .cl .tag{margin-left:0;flex:0 0 auto}
   .card .ca{
-    font-family:var(--arabic);font-size:10.2pt;font-weight:600;
-    color:var(--ink-soft);margin-top:.5mm;line-height:1.3;
+    font-family:var(--arabic);font-size:8.6pt;font-weight:600;
+    color:var(--ink-soft);line-height:1.3;
   }
   .card .cd{
-    font-family:var(--sans);font-size:7.4pt;line-height:1.4;
-    color:var(--ink-faint);margin-top:1.1mm;
+    font-family:var(--sans);font-size:6.6pt;line-height:1.35;
+    color:var(--ink-faint);margin-top:1mm;
   }
-  .card .cd.ar{font-family:var(--arabic);font-size:7.8pt;line-height:1.5;margin-top:.4mm}
+  .card .cd.ar{font-family:var(--arabic);font-size:7pt;line-height:1.45;margin-top:.3mm}
   .strip.pair{grid-template-columns:repeat(2,1fr);gap:5mm;max-width:118mm}
 
   /* page 2 has room to breathe now — looser rows, easier to scan */
@@ -263,7 +270,7 @@
     text-transform:none;color:var(--ink-soft);
   }
   ul.exrows{list-style:none;margin:0;padding:1.2mm 0 0}
-  ul.exrows li{padding:.16mm 0}
+  ul.exrows li{padding:.1mm 0}
   ul.exrows .line .en{
     font-family:var(--sans);font-weight:400;font-size:7.8pt;
     letter-spacing:.01em;color:var(--ink-soft);
@@ -565,6 +572,22 @@
           <span class="price">1.800</span>
         </div>
       </li>
+      <li class="item">
+        <div class="line">
+          <span class="en">Iced Al Reef Latte</span>
+          <span class="dots"></span>
+          <span class="ar" dir="rtl">آيس لاتيه الريف</span>
+          <span class="price">1.600</span>
+        </div>
+      </li>
+      <li class="item">
+        <div class="line">
+          <span class="en">Iced Caramel Latte</span>
+          <span class="dots"></span>
+          <span class="ar" dir="rtl">آيس كاراميل لاتيه</span>
+          <span class="price">1.700</span>
+        </div>
+      </li>
     </ul>
   </div>
 
@@ -695,49 +718,91 @@
     </div>
     <div class="cards">
       <figure class="card">
-        <img src="assets/sweet-date-rock.jpg" alt="Date Rock">
+        <img src="assets/sweet-reef-cheesecake.jpg" alt="Al Reef Cheesecake">
         <div class="cb">
           <div class="ct">
-            <span class="en">Date Rock<span class="tag">Warm</span></span>
+            <span class="en">Al Reef Cheesecake</span>
             <span class="pr">1.900</span>
           </div>
-          <div class="ca" dir="rtl">صخرة التمر</div>
-          <div class="cd">Omani date cake, rich toffee sauce, roasted nuts</div>
-          <div class="cd ar" dir="rtl">كيكة التمر العماني مع صوص التوفي والمكسرات المحمصة</div>
+          <div class="cl">
+            <span class="ca" dir="rtl">تشيزكيك كهف الريف</span>
+            <span class="tag">Cold</span>
+          </div>
+          <div class="cd">Chilled cream cheesecake, light and smooth</div>
+          <div class="cd ar" dir="rtl">تشيزكيك كريمي بارد، خفيف وناعم</div>
         </div>
       </figure>
       <figure class="card">
-        <img src="assets/sweet-tiramisu.jpg" alt="Mountain Cloud">
+        <img src="assets/sweet-reef-ferrero.jpg" alt="Al Reef Ferrero">
         <div class="cb">
           <div class="ct">
-            <span class="en">Mountain Cloud<span class="tag">Cold</span></span>
-            <span class="pr">1.800</span>
+            <span class="en">Al Reef Ferrero</span>
+            <span class="pr">2.000</span>
           </div>
-          <div class="ca" dir="rtl">غيمة الجبل</div>
-          <div class="cd">Classic tiramisu with Kahf Al Reef espresso</div>
-          <div class="cd ar" dir="rtl">تيراميسو كلاسيكي بإسبريسو قهوة كهف الريف</div>
+          <div class="cl">
+            <span class="ca" dir="rtl">فيريرو كهف الريف</span>
+            <span class="tag">Cold</span>
+          </div>
+          <div class="cd">Chocolate layers with hazelnut cream</div>
+          <div class="cd ar" dir="rtl">طبقات شوكولاتة مع كريمة البندق</div>
+        </div>
+      </figure>
+      <figure class="card">
+        <img src="assets/sweet-reef-redvelvet.jpg" alt="Al Reef Red Velvet">
+        <div class="cb">
+          <div class="ct">
+            <span class="en">Al Reef Red Velvet</span>
+            <span class="pr">2.000</span>
+          </div>
+          <div class="cl">
+            <span class="ca" dir="rtl">سان سيباستيان رد فلفت الريف</span>
+            <span class="tag">Cold</span>
+          </div>
+          <div class="cd">Red velvet layers with cream cheese frosting</div>
+          <div class="cd ar" dir="rtl">طبقات ريد فلفت مع كريمة الجبن</div>
         </div>
       </figure>
       <figure class="card">
         <img src="assets/sweet-cheesecake.jpg" alt="San Sebastian Cheesecake">
         <div class="cb">
           <div class="ct">
-            <span class="en">San Sebastian<span class="tag">Cold</span></span>
+            <span class="en">San Sebastian</span>
             <span class="pr">2.000</span>
           </div>
-          <div class="ca" dir="rtl">سان سيباستيان تشيز كيك</div>
+          <div class="cl">
+            <span class="ca" dir="rtl">سان سيباستيان تشيز كيك</span>
+            <span class="tag">Cold</span>
+          </div>
           <div class="cd">Basque-baked, with Belgian chocolate sauce</div>
           <div class="cd ar" dir="rtl">يقدم مع صوص الشوكولاتة البلجيكية</div>
+        </div>
+      </figure>
+      <figure class="card">
+        <img src="assets/sweet-tiramisu.jpg" alt="Mountain Cloud">
+        <div class="cb">
+          <div class="ct">
+            <span class="en">Mountain Cloud</span>
+            <span class="pr">1.800</span>
+          </div>
+          <div class="cl">
+            <span class="ca" dir="rtl">غيمة الجبل</span>
+            <span class="tag">Cold</span>
+          </div>
+          <div class="cd">Classic tiramisu with Kahf Al Reef espresso</div>
+          <div class="cd ar" dir="rtl">تيراميسو كلاسيكي بإسبريسو قهوة كهف الريف</div>
         </div>
       </figure>
       <figure class="card">
         <img src="assets/sweet-honey-cake.jpg" alt="Russian Honey Cake">
         <div class="cb">
           <div class="ct">
-            <span class="en">Russian Honey<span class="tag">Cold</span></span>
+            <span class="en">Russian Honey</span>
             <span class="pr">1.800</span>
           </div>
-          <div class="ca" dir="rtl">كيكة العسل الروسية</div>
+          <div class="cl">
+            <span class="ca" dir="rtl">كيكة العسل الروسية</span>
+            <span class="tag">Cold</span>
+          </div>
           <div class="cd">Layered honey sponge with velvety cream</div>
           <div class="cd ar" dir="rtl">طبقات كيكة العسل مع كريمة مخملية</div>
         </div>

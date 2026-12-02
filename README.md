@@ -126,6 +126,52 @@ Times; Arabic falls back Noto Naskh → Geeza Pro → Al Bayan.
    selling ~3.800 of product at a loss. The CSS is still there, so
    restoring the band is a paste job if you want it at ~3.200.
 
+## Latest round (2 Dec)
+
+**Date Rock removed** from both menus. `assets/sweet-date-rock.jpg` and
+`docs/assets/sweet-date-rock.jpg` are now unused but kept.
+
+**Three cakes added**, Arabic exactly as you gave it. Signature Sweets is
+now six cards in a 3x2 grid on print, all photographed:
+
+| EN label | AR | OMR |
+|---|---|---|
+| Al Reef Cheesecake | تشيزكيك كهف الريف | 1.900 |
+| Al Reef Ferrero | فيريرو كهف الريف | 2.000 |
+| Al Reef Red Velvet | سان سيباستيان رد فلفت الريف | 2.000 |
+
+The English labels are shortened so they fit a 59 mm card; the Arabic is
+verbatim. **The descriptions are my reading of the photographs**, not
+your recipes — correct them: "chilled cream cheesecake, light and
+smooth", "chocolate layers with hazelnut cream", "red velvet layers with
+cream cheese frosting".
+
+**Two cold drinks added** to Milk-Based: Iced Al Reef Latte 1.600 and
+Iced Caramel Latte 1.700. Photos appear on the phone menu; the print
+Milk-Based list stays text-only, which is what keeps page 1 on one sheet.
+
+### Three things to look at
+
+1. **The cake photos don't match your other photography.** Your original
+   nine are warm and rustic — cave stone, clay, wood, side light. The
+   three new ones are bright studio shots on white linen and marble. In
+   the 3x2 grid the top row reads as a different café from the bottom
+   row. Worth reshooting them in the cave setup, or accepting it.
+2. **Two items are now called San Sebastian.** You already had *San
+   Sebastian Cheesecake* (basque, Belgian chocolate sauce, 2.000), and
+   the new red velvet's Arabic is *سان سيباستيان رد فلفت الريف*. You also
+   now have two cheesecakes (*Al Reef Cheesecake* and *San Sebastian*).
+   Customers will ask what the difference is. I used your names as given.
+3. **The takeaway cups carry a third logo.** The sticker on both drink
+   cups is a palm-tree-and-sea sunset illustration reading *كهف الريف /
+   AlReef Cave* — not the cave mark on the sign, the glassware and these
+   menus. That is now three versions of the brand in circulation.
+
+Also: the two drink photos are night phone shots taken on a service
+counter, so they are much softer than the rest. I cropped tight to the
+cups to keep the kettles and cabling out of frame, but they will not
+hold up printed large.
+
 ## What was cut, and why
 
 - **Cave Pairing** — see above.
