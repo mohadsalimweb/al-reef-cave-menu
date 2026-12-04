@@ -92,10 +92,25 @@ Times; Arabic falls back Noto Naskh → Geeza Pro → Al Bayan.
 ## Decisions to confirm
 
 1. **Prices are my suggestions**, not yours — your boards left every
-   price as `.. OMR`. Capped at **2.000 OMR** per your instruction, so
-   the ladder runs 0.600 (karak) to 2.000 (Al Hamra Dawn, Chemex, San
-   Sebastian). Sanity check the margins before printing — at 2.000 max,
-   a 2-rial cheesecake slice has to cover ingredients, labour and rent.
+   price as `.. OMR`. Current caps, per your instruction:
+
+   | | cap |
+   |---|---|
+   | all drinks | 1.600 |
+   | all sweets | 1.500 |
+   | San Sebastian | 1.800 (your stated exception) |
+
+   The ladder runs 0.500 (karak) to 1.800. Re-apply or change the whole
+   thing with `python3 -I tools/set_prices.py menu.html docs/index.html`
+   — edit the `DRINKS` / `SWEETS` dicts at the top. It reprices block by
+   block and **fails loudly if any item breaks its cap**.
+
+   Two things to sanity check against your real costs:
+   - **San Sebastian at 1.800 is now the single most expensive item on
+     the menu**, above every drink and every other sweet. Deliberate?
+   - **The Extras surcharges were left alone** (+0.200 alt milk, +0.150
+     syrups, +0.300 saffron/rose, +0.300 extra shot). Against a 0.700
+     espresso, an extra shot now costs 43% of the drink. Worth trimming.
 2. **VAT line** says prices include VAT. Change or delete if you price
    ex-VAT.
 3. **"Not Coffee"** (karak, matcha, herb tea, lemon & mint) was not on
