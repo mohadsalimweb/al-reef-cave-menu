@@ -16,12 +16,11 @@ DRINKS = {
     "Mountain Mist": "1.500", "Valley Breeze": "1.500",
     "Jebel Sunset": "1.300",
     "Espresso": "0.700", "Americano": "0.900", "Rock Shadow": "1.100",
-    "V60": "1.400", "Chemex": "1.600", "Cold Brew": "1.200",
+    "V60": "1.400", "Chemex": "1.600", "Cold Brew": "1.500",
     "Al Reef Cortado": "1.000", "Flat White": "1.200", "Cappuccino": "1.200",
     "Café Latte": "1.300", "Spanish Latte": "1.400",
-    "Iced White Mocha": "1.600", "Iced Al Reef Latte": "1.400",
-    "Iced Caramel Latte": "1.500",
-    "Omani Karak": "0.500", "Mountain Herb Tea": "0.900",
+    "Iced White Mocha": "1.600", "Iced Caramel Latte": "1.500",
+    "Omani Karak": "0.300", "Mountain Herb Tea": "0.900",
     "Matcha Latte": "1.500", "Lemon &amp; Mint": "1.100",
 }
 SWEETS = {

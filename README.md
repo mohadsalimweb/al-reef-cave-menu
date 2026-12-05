@@ -100,7 +100,7 @@ Times; Arabic falls back Noto Naskh → Geeza Pro → Al Bayan.
    | all sweets | 1.500 |
    | San Sebastian | 1.800 (your stated exception) |
 
-   The ladder runs 0.500 (karak) to 1.800. Re-apply or change the whole
+   The ladder runs 0.300 (karak) to 1.800. Re-apply or change the whole
    thing with `python3 -I tools/set_prices.py menu.html docs/index.html`
    — edit the `DRINKS` / `SWEETS` dicts at the top. It reprices block by
    block and **fails loudly if any item breaks its cap**.
