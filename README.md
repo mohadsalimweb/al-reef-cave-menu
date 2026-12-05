@@ -161,9 +161,16 @@ your recipes — correct them: "chilled cream cheesecake, light and
 smooth", "chocolate layers with hazelnut cream", "red velvet layers with
 cream cheese frosting".
 
-**Two cold drinks added** to Milk-Based: Iced Al Reef Latte 1.600 and
-Iced Caramel Latte 1.700. Photos appear on the phone menu; the print
-Milk-Based list stays text-only, which is what keeps page 1 on one sheet.
+**Two cold drinks added** to Milk-Based, then mostly undone (5 Dec):
+**Iced Al Reef Latte was removed** altogether, and **Iced Caramel Latte
+kept but its photo dropped** — the two night cup shots did not match the
+rest of the photography. Milk-Based is 7 items. All four derived crops
+(`drink-iced-reef-latte.jpg`, `drink-iced-caramel-latte.jpg`, in both
+`assets/` and `docs/assets/`) are deleted; the untouched originals are
+still in `incoming/new-15.47.36.jpeg` and `incoming/new-15.48.34.jpeg`.
+
+**Arabic fixed for Iced White Mocha** — was `آيس شيكن وايت موكا`, now
+`آيس وايت موكا`, matching the English, which lost "Shaken" earlier.
 
 ### Three things to look at
 
